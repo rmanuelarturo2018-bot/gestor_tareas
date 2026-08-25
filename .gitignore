@@ -1,0 +1,16 @@
+# ============================================
+# ARCHIVOS IGNORADOS POR GIT
+# ============================================
+
+# Archivos de entorno (contraseñas, claves)
+.env
+
+# Dependencias de Node.js
+node_modules/
+
+# Logs del sistema
+npm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
