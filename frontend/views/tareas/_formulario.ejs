@@ -1,0 +1,61 @@
+<h1 class="titulo-pagina">
+  <%= modo === "editar" ? "Editar tarea" : "Nueva tarea" %>
+</h1>
+<p class="subtitulo">
+  <%= modo === "editar"
+        ? "Modifica los datos de la tarea y guarda los cambios."
+        : "Las tareas se crean en estado incompleto." %>
+</p>
+
+<% if (errores && errores.length > 0) { %>
+  <div class="alerta alerta-error">
+    <ul>
+      <% errores.forEach(function (error) { %>
+        <li><%= error %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<form class="formulario" action="<%= accion %>" method="POST">
+  <% if (modo === "editar") { %>
+    <input type="hidden" name="_method" value="PUT" />
+  <% } %>
+
+  <div class="campo">
+    <label for="titulo">Título *</label>
+    <input
+      type="text"
+      id="titulo"
+      name="titulo"
+      value="<%= valores.titulo %>"
+      maxlength="100"
+      required
+    />
+  </div>
+
+  <div class="campo">
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion" name="descripcion" rows="4" maxlength="500"><%= valores.descripcion %></textarea>
+  </div>
+
+  <div class="campo">
+    <label for="categoria">Categoría (opcional)</label>
+    <select id="categoria" name="categoria">
+      <option value="">Sin categoría</option>
+      <% categorias.forEach(function (categoria) { %>
+        <option
+          value="<%= categoria._id %>"
+          <%= String(categoria._id) === String(valores.categoria) ? "selected" : "" %>
+        >
+          <%= categoria.nombre %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="formulario-acciones">
+    <button type="submit" class="boton boton-primario"><%= textoBoton %></button>
+    <a href="/" class="boton boton-secundario">Cancelar</a>
+  </div>
+</form>

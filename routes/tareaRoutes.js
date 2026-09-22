@@ -6,6 +6,7 @@ import {
   eliminarTarea,
   listarIncompletas,
   listarCompletas,
+  obtenerTarea,
   listarPorCategoria,
 } from "../controllers/tareaController.js";
 
@@ -23,6 +24,9 @@ router.get("/completas", listarCompletas);
 
 // GET /api/tareas/categoria/:categoriaId -> Filtrar por categoría
 router.get("/categoria/:categoriaId", listarPorCategoria);
+
+// GET /api/tareas/:id -> Obtener una tarea por su id
+router.get("/:id", obtenerTarea);
 
 // POST /api/tareas -> Crear una nueva tarea
 router.post("/", crearTarea);

@@ -1,0 +1,26 @@
+{
+  "name": "gestion-tareas-frontend",
+  "version": "1.0.0",
+  "description": "Frontend MVC (Express + EJS) del gestor de tareas; consume la API REST del backend",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "frontend",
+    "ejs",
+    "express",
+    "mvc",
+    "tareas"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^6.0.1",
+    "express": "^4.21.0",
+    "method-override": "^3.0.0",
+    "nodemon": "^3.1.14"
+  }
+}

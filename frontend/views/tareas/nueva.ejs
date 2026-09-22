@@ -1,0 +1,12 @@
+<%- include("../layout", {
+  titulo: titulo,
+  navActivo: "",
+  body: include("_formulario", {
+    modo: "crear",
+    errores: errores,
+    valores: valores,
+    categorias: categorias,
+    accion: "/tareas",
+    textoBoton: "Crear tarea",
+  }),
+}) %>

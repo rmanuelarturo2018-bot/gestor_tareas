@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= titulo %> | Gestión de Tareas</title>
+  <link rel="stylesheet" href="/css/estilos.css" />
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="/">✅ Gestión de Tareas</a>
+    <nav class="nav">
+      <a href="/">Pendientes</a>
+      <a href="/completas">Completadas</a>
+      <a href="/tareas/nueva" class="boton boton-primario">+ Nueva tarea</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <div class="vacio pagina-error">
+      <h1 class="titulo-pagina"><%= titulo %></h1>
+      <p><%= mensaje %></p>
+      <a href="/" class="boton boton-primario">Volver al inicio</a>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>Proyecto MVC — Módulo 6 · Node.js + Express + EJS + MongoDB</p>
+  </footer>
+</body>
+</html>

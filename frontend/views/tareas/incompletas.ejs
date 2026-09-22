@@ -1,0 +1,5 @@
+<%- include("../layout", {
+  titulo: titulo,
+  navActivo: "pendientes",
+  body: include("_lista", { tareas: tareas, vacio: "No tienes tareas pendientes. ¡Todo al día! 🎉" }),
+}) %>

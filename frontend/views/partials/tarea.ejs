@@ -1,0 +1,35 @@
+<article class="tarjeta <%= esCompleta ? "tarjeta-completa" : "" %>">
+  <div class="tarjeta-cabecera">
+    <h3 class="tarjeta-titulo"><%= tarea.titulo %></h3>
+    <% if (tarea.categoria) { %>
+      <span class="etiqueta"><%= tarea.categoria.nombre %></span>
+    <% } %>
+  </div>
+
+  <% if (tarea.descripcion) { %>
+    <p class="tarjeta-descripcion"><%= tarea.descripcion %></p>
+  <% } %>
+
+  <p class="tarjeta-fecha">
+    📅 Creada: <%= new Date(tarea.fecha_creacion).toLocaleString("es") %>
+  </p>
+  <% if (tarea.fecha_elimina) { %>
+    <p class="tarjeta-fecha tarjeta-fecha-eliminada">
+      🗑 Eliminada: <%= new Date(tarea.fecha_elimina).toLocaleString("es") %>
+    </p>
+  <% } %>
+
+  <div class="tarjeta-acciones">
+    <% if (!esCompleta) { %>
+      <form action="/tareas/<%= tarea._id %>/completar" method="POST">
+        <input type="hidden" name="_method" value="PATCH" />
+        <button type="submit" class="boton boton-exito">✔ Completar</button>
+      </form>
+      <a href="/tareas/<%= tarea._id %>/editar" class="boton boton-secundario">✎ Editar</a>
+    <% } %>
+    <form action="/tareas/<%= tarea._id %>" method="POST">
+      <input type="hidden" name="_method" value="DELETE" />
+      <button type="submit" class="boton boton-peligro">🗑 Eliminar</button>
+    </form>
+  </div>
+</article>

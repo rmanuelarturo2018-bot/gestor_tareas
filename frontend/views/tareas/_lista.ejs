@@ -1,0 +1,16 @@
+<%
+  const lista = typeof tareas !== "undefined" ? tareas : [];
+  const mensajeVacio = typeof vacio !== "undefined" ? vacio : "No hay tareas para mostrar";
+  const esCompleta = typeof navActivo !== "undefined" && navActivo === "completas";
+%>
+<% if (lista.length === 0) { %>
+  <div class="vacio">
+    <p><%= mensajeVacio %></p>
+  </div>
+<% } else { %>
+  <div class="rejilla">
+    <% lista.forEach(function (tarea) { %>
+      <%- include("../partials/tarea.ejs", { tarea, esCompleta }) %>
+    <% }) %>
+  </div>
+<% } %>

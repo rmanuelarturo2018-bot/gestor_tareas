@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Tarea from "../models/Tarea.js";
 
 // ============================================
@@ -144,6 +145,36 @@ export const listarCompletas = async (req, res) => {
       mensaje: "Error al listar tareas completas",
       error: error.message,
     });
+  }
+};
+
+/**
+ * GET /api/tareas/:id
+ * Obtiene una tarea por su id (no eliminada)
+ */
+export const obtenerTarea = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res
+        .status(400)
+        .json({ mensaje: "El identificador de la tarea no es válido" });
+    }
+
+    const tarea = await Tarea.findOne({ _id: id, fecha_elimina: null }).populate(
+      "categoria"
+    );
+
+    if (!tarea) {
+      return res.status(404).json({ mensaje: "Tarea no encontrada" });
+    }
+
+    res.json(tarea);
+  } catch (error) {
+    res
+      .status(500)
+      .json({ mensaje: "Error al buscar la tarea", error: error.message });
   }
 };
 
